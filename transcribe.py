@@ -1,9 +1,11 @@
 # /// script
 # dependencies = [
-#   "faster-whisper",
-#   "tqdm",
-#   "nvidia-cublas-cu12",
-#   "nvidia-cudnn-cu12==9.*",
+#   "faster-whisper==1.2.1",
+#   "av==18.1.1",
+#   "ctranslate2==4.9.2",
+#   "tqdm==4.70.1",
+#   "nvidia-cublas-cu12==12.9.3.13",
+#   "nvidia-cudnn-cu12==9.29.0.40",
 # ]
 # ///
 
