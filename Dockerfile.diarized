@@ -1,0 +1,20 @@
+FROM python:3.12-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+# torch brings its own CUDA libraries; the host only needs the NVIDIA driver
+# and the NVIDIA container toolkit (as for the plain transcriber image).
+RUN pip install --no-cache-dir whisperx==3.8.6
+
+# Lets ctranslate2 (the Whisper backend) find the CUDA libraries torch installed.
+ENV LD_LIBRARY_PATH=/usr/local/lib/python3.12/site-packages/nvidia/cudnn/lib:/usr/local/lib/python3.12/site-packages/nvidia/cublas/lib
+
+# Keep downloaded models between runs when /models is mounted.
+ENV HF_HOME=/models/huggingface
+ENV TORCH_HOME=/models/torch
+
+COPY transcribe_diarized.py /app/transcribe_diarized.py
+
+ENTRYPOINT ["python3", "/app/transcribe_diarized.py"]
